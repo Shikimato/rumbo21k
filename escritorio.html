@@ -737,10 +737,10 @@ dialog{border:0;border-radius:22px;background:var(--card);color:var(--ink);paddi
 @media(max-width:760px){#app{grid-template-columns:1fr;height:auto}aside{flex-flow:row wrap;position:static}main{height:auto;padding:16px}.runs,.week{grid-template-columns:1fr}.list{max-height:240px}.top{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<script>try{const t=localStorage.getItem('rumbo21k_escritorio_tema');if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}catch(e){}</script></head>
+<script>try{const t=localStorage.getItem('rumbo21k_escritorio_tema');if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}catch(e){}if(location.protocol!=='file:')document.head.insertAdjacentHTML('beforeend','<link rel="manifest" href="escritorio.webmanifest"><meta name="theme-color" content="'+(document.documentElement.classList.contains('dark')?'#242b44':'#ffffff')+'">')</script></head>
 <body><div id="app"><aside><div class="brand"><i>21K</i>Rumbo 21K</div>
 <button class="nav" data-v="semana"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v14H5zM5 10h14M9 3v4M15 3v4"/></svg>Semana</button><button class="nav" data-v="evolucion"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M5 15l5-5 4 3 6-7"/></svg>Evolución</button><button class="nav" data-v="carreras"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 20l-5-2V5l5 2 6-2 5 2v13l-5-2-6 2zM9 7v13M15 5v13"/></svg>Carreras</button><button class="nav" data-v="datos"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 7v10c0 1.700 3.600 3 8 3s8-1.300 8-3V7M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3"/></svg>Datos</button>
-<div style="flex:1"></div><button class="btn pri" data-pick>Añadir archivos</button><button class="btn" id="theme" style="margin-top:6px">Claro / oscuro</button></aside>
+<div style="flex:1"></div><button class="btn" id="install" style="margin-bottom:6px" hidden>Instalar como app</button><button class="btn pri" data-pick>Añadir archivos</button><button class="btn" id="theme" style="margin-top:6px">Claro / oscuro</button></aside>
 <main><div id="view" class="view"></div></main></div>
 <div id="hover">Suelta los archivos</div>
 <input type="file" id="files" multiple hidden accept=".gpx,.json,.txt,.zip,image/*"><input type="file" id="folder" webkitdirectory hidden>
@@ -2279,7 +2279,13 @@ async function dropped(dt) { // también carpetas enteras
   return out;
 }
 addEventListener('drop', async (e) => { e.preventDefault(); drag = 0; document.body.classList.remove('over'); take(await dropped(e.dataTransfer)); });
-$('#theme').addEventListener('click', () => { const d = document.documentElement.classList.toggle('dark'); try { localStorage.setItem('rumbo21k_escritorio_tema', d ? 'dark' : 'light'); } catch (e) { /* sin almacenamiento */ } render(); });
+$('#theme').addEventListener('click', () => { const d = document.documentElement.classList.toggle('dark'); const tc = $('meta[name=theme-color]'); if (tc) tc.content = d ? '#242b44' : '#ffffff'; try { localStorage.setItem('rumbo21k_escritorio_tema', d ? 'dark' : 'light'); } catch (e) { /* sin almacenamiento */ } render(); });
+// Instalable como app independiente cuando se abre desde la web
+let installEv = null;
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEv = e; $('#install').hidden = false; });
+addEventListener('appinstalled', () => { $('#install').hidden = true; });
+$('#install').addEventListener('click', async () => { if (!installEv) return; installEv.prompt(); await installEv.userChoice; installEv = null; $('#install').hidden = true; });
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('./sw.js').catch(() => {});
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(render, 150); });
 (async () => {
   let d = null;
