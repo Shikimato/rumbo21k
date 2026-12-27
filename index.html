@@ -385,6 +385,9 @@
   .z-\[110\] {
     z-index: 110;
   }
+  .col-span-2 {
+    grid-column: span 2 / span 2;
+  }
   .container {
     width: 100%;
     @media (width >= 40rem) {
@@ -478,6 +481,9 @@
   .h-11 {
     height: calc(var(--spacing) * 11);
   }
+  .h-16 {
+    height: calc(var(--spacing) * 16);
+  }
   .h-auto {
     height: auto;
   }
@@ -516,6 +522,9 @@
   }
   .w-14 {
     width: calc(var(--spacing) * 14);
+  }
+  .w-16 {
+    width: calc(var(--spacing) * 16);
   }
   .w-20 {
     width: calc(var(--spacing) * 20);
@@ -761,6 +770,9 @@
   .border-amber-500 {
     border-color: var(--color-amber-500);
   }
+  .border-emerald-200 {
+    border-color: var(--color-emerald-200);
+  }
   .border-emerald-200\/70 {
     border-color: color-mix(in srgb, oklch(90.5% 0.093 164.15) 70%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -877,6 +889,9 @@
   }
   .bg-emerald-600 {
     background-color: var(--color-emerald-600);
+  }
+  .bg-emerald-700 {
+    background-color: var(--color-emerald-700);
   }
   .bg-fuchsia-100 {
     background-color: var(--color-fuchsia-100);
@@ -1073,6 +1088,9 @@
   }
   .fill-slate-400 {
     fill: var(--color-slate-400);
+  }
+  .stroke-emerald-600 {
+    stroke: var(--color-emerald-600);
   }
   .stroke-slate-200 {
     stroke: var(--color-slate-200);
@@ -1314,6 +1332,9 @@
   .text-amber-950 {
     color: var(--color-amber-950);
   }
+  .text-emerald-50 {
+    color: var(--color-emerald-50);
+  }
   .text-emerald-600 {
     color: var(--color-emerald-600);
   }
@@ -1327,6 +1348,15 @@
     color: color-mix(in srgb, oklch(43.2% 0.095 166.913) 80%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       color: color-mix(in oklab, var(--color-emerald-800) 80%, transparent);
+    }
+  }
+  .text-emerald-900 {
+    color: var(--color-emerald-900);
+  }
+  .text-emerald-900\/80 {
+    color: color-mix(in srgb, oklch(37.8% 0.077 168.94) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-emerald-900) 80%, transparent);
     }
   }
   .text-fuchsia-600 {
@@ -1619,6 +1649,9 @@
       border-color: color-mix(in oklab, var(--color-amber-800) 60%, transparent);
     }
   }
+  .dark\:border-emerald-800:where(.dark, .dark *) {
+    border-color: var(--color-emerald-800);
+  }
   .dark\:border-emerald-800\/50:where(.dark, .dark *) {
     border-color: color-mix(in srgb, oklch(43.2% 0.095 166.913) 50%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -1814,6 +1847,9 @@
       background-color: color-mix(in oklab, var(--color-sky-950) 50%, transparent);
     }
   }
+  .dark\:bg-slate-600:where(.dark, .dark *) {
+    background-color: var(--color-slate-600);
+  }
   .dark\:bg-slate-700:where(.dark, .dark *) {
     background-color: var(--color-slate-700);
   }
@@ -1871,6 +1907,9 @@
   .dark\:fill-slate-700:where(.dark, .dark *) {
     fill: var(--color-slate-700);
   }
+  .dark\:stroke-emerald-400:where(.dark, .dark *) {
+    stroke: var(--color-emerald-400);
+  }
   .dark\:stroke-slate-800:where(.dark, .dark *) {
     stroke: var(--color-slate-800);
   }
@@ -1894,6 +1933,15 @@
   }
   .dark\:text-amber-400:where(.dark, .dark *) {
     color: var(--color-amber-400);
+  }
+  .dark\:text-emerald-200:where(.dark, .dark *) {
+    color: var(--color-emerald-200);
+  }
+  .dark\:text-emerald-200\/80:where(.dark, .dark *) {
+    color: color-mix(in srgb, oklch(90.5% 0.093 164.15) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-emerald-200) 80%, transparent);
+    }
   }
   .dark\:text-emerald-300:where(.dark, .dark *) {
     color: var(--color-emerald-300);
@@ -2360,6 +2408,13 @@
           <span class="text-amber-600 dark:text-amber-400 font-black shrink-0">›</span>
         </button>
 
+        <!-- Consejo al volver tras varios días sin entrenar -->
+        <div id="return-advice" class="hidden rounded-3xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-300/80 dark:border-emerald-800/60 p-4 space-y-2.5">
+          <p id="return-title" class="text-sm font-extrabold text-emerald-900 dark:text-emerald-200"></p>
+          <p id="return-text" class="text-xs text-emerald-900/80 dark:text-emerald-200/80 leading-relaxed"></p>
+          <div id="return-options" class="space-y-2"></div>
+        </div>
+
         <!-- Aviso de copia de seguridad -->
         <div id="backup-nudge" class="hidden rounded-3xl bg-sky-50 dark:bg-sky-950/30 border border-sky-200/70 dark:border-sky-800/50 p-4 flex items-center gap-3">
           <div class="flex-1 min-w-0">
@@ -2449,9 +2504,15 @@
             <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-orange-200 dark:bg-orange-900"></span>Fuerza</span>
             <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-100 dark:bg-slate-800"></span>Descanso</span>
             <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400"></span>Competición</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-300 dark:bg-slate-600"></span>No pude</span>
           </div>
           <p id="cal-month-summary" class="text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 rounded-2xl px-3 py-2.5">—</p>
-          <p class="text-[11px] text-slate-400 leading-snug">Toca un día para marcarlo como hecho, editarlo o cargar su entrenamiento en el reloj.</p>
+          <p class="text-[11px] text-slate-400 leading-snug">Toca un día para registrarlo, decir por qué no lo hiciste o cargar su entrenamiento en el reloj.</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="open-off-btn" type="button" class="py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-bold active:scale-95 transition-all">🚫 No podré entrenar</button>
+            <button id="import-gpx-btn" type="button" class="py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-bold active:scale-95 transition-all">📎 Importar GPX</button>
+          </div>
+          <input id="gpx-files" type="file" multiple class="hidden" />
         </div>
 
         <div class="grid grid-cols-3 gap-2.5">
@@ -2485,6 +2546,7 @@
         <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm space-y-2.5">
           <h3 class="text-sm font-extrabold">Sensaciones</h3>
           <div id="evo-feelings" class="space-y-2"></div>
+          <p id="evo-off" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 pt-1"></p>
         </div>
       </section>
 
@@ -2502,11 +2564,12 @@
           <select id="timer-preset-select"
             class="w-full py-2.5 px-3 rounded-2xl bg-slate-100 dark:bg-slate-800 font-semibold text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
 
-          <div class="grid grid-cols-4 gap-2 pt-1">
+          <div class="grid grid-cols-3 gap-2 pt-1">
             <button id="toggle-sound-btn" type="button" class="py-2 px-1 rounded-xl text-xs font-bold border transition-all active:scale-95">🔊 Pitido</button>
             <button id="toggle-vibe-btn" type="button" class="py-2 px-1 rounded-xl text-xs font-bold border transition-all active:scale-95">📳 Vibrar</button>
             <button id="toggle-voice-btn" type="button" class="py-2 px-1 rounded-xl text-xs font-bold border transition-all active:scale-95">🗣️ Voz</button>
             <button id="toggle-wakelock-btn" type="button" class="py-2 px-1 rounded-xl text-xs font-bold border transition-all active:scale-95">💡 Activa</button>
+            <button id="toggle-cheer-btn" type="button" class="col-span-2">📣 Ánimos</button>
           </div>
           <p id="vibe-unsupported-msg" class="hidden text-[11px] text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40 rounded-xl p-2.5 leading-snug">
             Este navegador no permite vibrar desde esta página. Si la tienes dentro de otra web (por ejemplo, incrustada en Google Sites), ábrela como página independiente.
@@ -2679,7 +2742,7 @@
 
   <!-- Registro de sesión -->
   <div id="log-modal" class="fixed inset-0 z-50 hidden items-end justify-center bg-slate-950/60 backdrop-blur-sm">
-    <div class="bg-white dark:bg-slate-900 rounded-t-3xl max-w-md w-full p-5 pb-8 border-t border-slate-200 dark:border-slate-800 shadow-2xl space-y-4 animate-fade-up">
+    <div class="bg-white dark:bg-slate-900 rounded-t-3xl max-w-md w-full p-5 pb-8 border-t border-slate-200 dark:border-slate-800 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto animate-fade-up">
       <div class="w-10 h-1.5 rounded-full bg-slate-300 dark:bg-slate-700 mx-auto"></div>
       <div class="flex items-start justify-between gap-3">
         <div>
@@ -2689,12 +2752,36 @@
         <button id="modal-close-btn" type="button" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 active:scale-95">✕</button>
       </div>
       <p id="modal-session-desc" class="text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/70 p-3 rounded-2xl leading-relaxed"></p>
-      <div id="modal-km-wrapper" class="space-y-1.5">
-        <label for="modal-km-input" class="block text-xs font-bold text-slate-600 dark:text-slate-300">Kilómetros recorridos (los de tu reloj)</label>
-        <input id="modal-km-input" type="number" inputmode="decimal" step="0.1" min="0" max="50"
-          class="w-full py-3 px-4 rounded-2xl bg-slate-100 dark:bg-slate-800 font-bold text-base focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      <div class="grid grid-cols-2 gap-2">
+        <button id="modal-mode-done" type="button"></button>
+        <button id="modal-mode-skip" type="button"></button>
       </div>
-      <div class="space-y-1.5">
+
+      <div id="modal-skip-box" class="hidden space-y-1.5">
+        <span class="block text-xs font-bold text-slate-600 dark:text-slate-300">¿Por qué?</span>
+        <div id="modal-reasons" class="grid grid-cols-4 gap-1.5"></div>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">Con motivo, no rompe la racha ni baja el cumplimiento.</p>
+      </div>
+
+      <div id="modal-gpx-wrapper" class="space-y-2">
+        <button id="modal-gpx-btn" type="button" class="w-full py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-bold active:scale-95 transition-all">📎 Rellenar con el GPX de la pulsera</button>
+        <input id="modal-gpx-file" type="file" class="hidden" />
+        <div id="modal-gpx-info" class="hidden rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 p-3"></div>
+      </div>
+
+      <div id="modal-km-wrapper" class="space-y-1.5">
+        <div class="grid grid-cols-2 gap-2">
+          <div class="space-y-1"><label for="modal-km-input" class="block text-xs font-bold text-slate-600 dark:text-slate-300">Kilómetros</label>
+            <input id="modal-km-input" type="number" inputmode="decimal" step="0.01" min="0" max="60" class="w-full py-2.5 px-3 rounded-2xl bg-slate-100 dark:bg-slate-800 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" /></div>
+          <div class="space-y-1"><label for="modal-time-input" class="block text-xs font-bold text-slate-600 dark:text-slate-300">Tiempo total</label>
+            <input id="modal-time-input" type="text" class="w-full py-2.5 px-3 rounded-2xl bg-slate-100 dark:bg-slate-800 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 tabular-nums" /></div>
+          <div class="space-y-1"><label for="modal-hr-input" class="block text-xs font-bold text-slate-600 dark:text-slate-300">Pulso medio (opcional)</label>
+            <input id="modal-hr-input" type="number" inputmode="numeric" min="40" max="230" placeholder="Ej: 123" class="w-full py-2.5 px-3 rounded-2xl bg-slate-100 dark:bg-slate-800 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" /></div>
+          <div class="space-y-1"><label for="modal-hrmax-input" class="block text-xs font-bold text-slate-600 dark:text-slate-300">Pulso máximo (opcional)</label>
+            <input id="modal-hrmax-input" type="number" inputmode="numeric" min="40" max="230" placeholder="Ej: 162" class="w-full py-2.5 px-3 rounded-2xl bg-slate-100 dark:bg-slate-800 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" /></div>
+        </div>
+      </div>
+      <div id="modal-feeling-wrapper" class="space-y-1.5">
         <span class="block text-xs font-bold text-slate-600 dark:text-slate-300">¿Cómo te has sentido?</span>
         <div class="grid grid-cols-3 gap-2">
           <button data-feeling="genial" type="button" class="feeling-btn py-2.5 rounded-2xl border font-bold text-xs active:scale-95 transition-all">😄 Genial</button>
@@ -2809,6 +2896,27 @@
     </div>
   </div>
 
+  <!-- Días sin entrenar -->
+  <div id="off-modal" class="fixed inset-0 z-50 hidden items-end justify-center bg-slate-950/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 rounded-t-3xl max-w-md w-full p-5 pb-8 border-t border-slate-200 dark:border-slate-800 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto animate-fade-up">
+      <div class="flex items-start justify-between gap-3">
+        <h3 class="text-lg font-extrabold">Días que no puedo entrenar</h3>
+        <button id="off-close-btn" type="button" aria-label="Cerrar" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 active:scale-95">✕</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div class="space-y-1 min-w-0"><label for="off-from" class="block text-xs font-bold text-slate-600 dark:text-slate-300">Desde</label><input id="off-from" type="date" class="w-full py-2.5 px-3 rounded-2xl bg-slate-100 dark:bg-slate-800 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" /></div>
+        <div class="space-y-1 min-w-0"><label for="off-to" class="block text-xs font-bold text-slate-600 dark:text-slate-300">Hasta (incluido)</label><input id="off-to" type="date" class="w-full py-2.5 px-3 rounded-2xl bg-slate-100 dark:bg-slate-800 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" /></div>
+      </div>
+      <div class="space-y-1.5"><span class="block text-xs font-bold text-slate-600 dark:text-slate-300">Motivo</span><div id="off-reasons" class="grid grid-cols-4 gap-1.5"></div></div>
+      <input id="off-note" type="text" maxlength="300" aria-label="Nota" placeholder="Nota (opcional)" class="w-full py-2.5 px-3 rounded-2xl bg-slate-100 dark:bg-slate-800 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      <p id="off-summary" class="text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 rounded-2xl px-3 py-2.5 leading-snug"></p>
+      <div class="flex gap-2.5">
+        <button id="off-clear-btn" type="button" class="hidden px-4 py-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 font-bold text-xs active:scale-95">Quitar</button>
+        <button id="off-save-btn" type="button" class="flex-1 py-3.5 rounded-2xl bg-indigo-600 text-white font-extrabold text-sm active:scale-[0.98]">Guardar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Ajustes -->
   <div id="settings-modal" class="fixed inset-0 z-50 hidden items-end justify-center bg-slate-950/60 backdrop-blur-sm">
     <div class="bg-white dark:bg-slate-900 rounded-t-3xl max-w-md w-full p-5 pb-8 border-t border-slate-200 dark:border-slate-800 shadow-2xl space-y-5 animate-fade-up max-h-[90vh] overflow-y-auto">
@@ -2826,6 +2934,7 @@
           <button id="start-date-save" type="button" class="px-4 py-2.5 rounded-2xl bg-indigo-600 text-white text-xs font-extrabold active:scale-95 shrink-0">Guardar</button>
         </div>
         <p id="race-date-info" class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">—</p>
+        <button id="undo-shift-btn" type="button" class="hidden w-full py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-bold active:scale-95"></button>
       </div>
 
       <div class="space-y-2">
@@ -2894,6 +3003,10 @@
     const TIMER_KEY = 'rumbo21k_timer';
     const EXPORT_KEY = 'rumbo21k_last_export';
     const RACES_KEY = 'rumbo21k_races';
+    const OFF_KEY = 'rumbo21k_off';
+    const SHIFTS_KEY = 'rumbo21k_shifts';
+    const ADVICE_KEY = 'rumbo21k_advice';
+    const SHARE_CACHE = 'rumbo21k-compartido';
     const DEFAULT_START = '2026-11-30';
     const RACE_PACE = '5:40';
 
@@ -2929,7 +3042,28 @@
 
     let startDate = mondayOf(parseISODate(lsGet(START_KEY)) || parseISODate(DEFAULT_START));
 
-    function dayDate(weekNum, dayIndex) { return addDays(startDate, (weekNum - 1) * 7 + dayIndex); }
+    // Semanas añadidas al repetir o retroceder: [{ week, weeks, archived: { id: { date, rec } } }]
+    let shifts = cleanShifts(lsJSON(SHIFTS_KEY, []));
+    function cleanShifts(list) {
+      return (Array.isArray(list) ? list : [])
+        .filter((x) => x && x.week >= 1 && x.week <= 52 && x.weeks >= 1 && x.weeks <= 52)
+        .map((x) => ({ week: Math.round(x.week), weeks: Math.round(x.weeks), archived: x.archived && typeof x.archived === 'object' ? x.archived : {} }));
+    }
+    function saveShifts() { lsSet(SHIFTS_KEY, JSON.stringify(shifts)); }
+    function weekStartOffset(weekNum) {
+      return (weekNum - 1) * 7 + shifts.reduce((a, x) => a + (x.week <= weekNum ? x.weeks * 7 : 0), 0);
+    }
+    function weekAtOffset(off) {
+      for (let w = 1; w <= 52; w++) { const a = weekStartOffset(w); if (off >= a && off < a + 7) return w; }
+      return null;
+    }
+    // Sesiones hechas en semanas que luego se han repetido: siguen contando con su fecha real
+    function archivedRecords() {
+      const out = [];
+      shifts.forEach((x) => Object.keys(x.archived).forEach((id) => out.push(Object.assign({ id }, x.archived[id]))));
+      return out;
+    }
+    function dayDate(weekNum, dayIndex) { return addDays(startDate, weekStartOffset(weekNum) + dayIndex); }
     function raceDate() { return dayDate(52, 6); }
     function weekMonthLabel(weekNum) { return cap(MONTHS[dayDate(weekNum, 3).getMonth()]); }
     function weekRangeLabel(weekNum) {
@@ -2940,11 +3074,11 @@
         : `${a.getDate()} ${MONTHS_SHORT[a.getMonth()]}–${b.getDate()} ${MONTHS_SHORT[b.getMonth()]}`;
     }
     function todayOffset() { return daysBetween(startDate, todayMidnight()); } // 0 = lunes de la semana 1
-    function dayOffset(day) { return (day.weekNum - 1) * 7 + day.dayIndex; }
+    function dayOffset(day) { return weekStartOffset(day.weekNum) + day.dayIndex; }
     function currentWeekNum() {
       const off = todayOffset();
-      if (off < 0) return 1;
-      return Math.min(52, Math.floor(off / 7) + 1);
+      for (let w = 1; w <= 52; w++) if (off < weekStartOffset(w) + 7) return w;
+      return 52;
     }
 
     // ==================== FASES Y FUERZA ====================
@@ -2962,10 +3096,10 @@
     }
 
     const STRENGTH_EXERCISES = [
+      { name: '15 Elevaciones de talones', detail: 'De pie, ponte de puntillas despacio y baja sin dejarte caer de golpe.' },
       { name: '12 Sentadillas', detail: 'Baja el culo como si te fueras a sentar en una silla y vuelve a subir controlando la espalda.' },
       { name: '10 Zancadas por pierna', detail: 'Da un paso largo hacia delante y baja la rodilla de atrás casi hasta tocar el suelo.' },
       { name: '15 Elevaciones de cadera', detail: 'Tumbado boca arriba con rodillas dobladas y pies apoyados, sube la cadera apretando glúteos.' },
-      { name: '15 Elevaciones de talones', detail: 'De pie, ponte de puntillas despacio y baja sin dejarte caer de golpe.' },
       { name: '30 segundos de plancha', detail: 'Apoyado en antebrazos y puntas de los pies, mantén el cuerpo recto como una tabla apretando la tripa.' }
     ];
 
@@ -3331,6 +3465,11 @@
       modalSessionId: null,
       modalFeeling: 'bien',
       races: loadRacesFromStorage(),
+      off: cleanOff(lsJSON(OFF_KEY, {})),
+      modalSkip: false,
+      modalReason: null,
+      modalGpx: null,
+      offReason: 'trabajo',
       raceModalId: null,
       raceModalKm: 10,
       raceModalFeeling: 'bien'
@@ -3339,7 +3478,7 @@
 
     function saveCompleted() { lsSet(STORAGE_KEY, JSON.stringify(state.completed)); }
 
-    const prefs = Object.assign({ sound: true, vibe: true, voice: true, wake: true }, lsJSON(PREFS_KEY, {}));
+    const prefs = Object.assign({ sound: true, vibe: true, voice: true, wake: true, cheer: true }, lsJSON(PREFS_KEY, {}));
     function savePrefs() { lsSet(PREFS_KEY, JSON.stringify(prefs)); }
 
     // ==================== AVISOS: PITIDO, VIBRACIÓN, VOZ ====================
@@ -3430,6 +3569,36 @@
           setTimeout(() => synth.speak(u), 60);
         } catch (err) { /* ignorar */ }
       }, delay);
+    }
+
+    // Mensajes de ánimo: se barajan y no se repiten hasta gastarlos todos
+    const CHEERS = {
+      mid: ['Vas muy bien.', 'Buen ritmo, sigue así.', 'Respira tranquilo, hombros sueltos.', 'Lo tienes controlado.', 'Paso corto y ligero.',
+        'Cada minuto suma.', 'Así se construye una media maratón.', 'Sigue suave, sin prisa.'],
+      late: ['¡Aguanta, que ya queda poco!', '¡Venga, que esto está hecho!', '¡Un poco más, tú puedes!', '¡Estás más fuerte que el primer día!',
+        '¡No aflojes ahora!', '¡Cabeza alta y a por ello!', '¡Este esfuerzo es el que cuenta!', '¡Vamos, vamos, vamos!'],
+      lastBlock: ['¡A por él, que es el último!', '¡El último esfuerzo, disfrútalo!', '¡Uno más y lo tienes!', '¡Aquí es donde se mejora!'],
+      push: ['¡Últimos segundos, no pares!', '¡Ya casi, ya casi!', '¡Venga, hasta el final!', '¡Un último empujón!'],
+      relief: ['¡Lo más duro ya está hecho!', '¡Muy bien corrido!', '¡Eso es, gran trabajo!', '¡Objetivo cumplido, ahora a relajar!'],
+      end: ['¡Entrenamiento completado! Un paso más cerca de los 21.', '¡Sesión terminada! Hoy has sumado.', '¡Hecho! Tu yo de noviembre te lo agradecerá.', '¡Entrenamiento completado! Buen trabajo.']
+    };
+    const cheerBags = {};
+    function cheer(kind) {
+      if (!prefs.cheer) return '';
+      if (!cheerBags[kind] || !cheerBags[kind].length) {
+        cheerBags[kind] = CHEERS[kind].map((t) => [Math.random(), t]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+      }
+      return ' ' + cheerBags[kind].pop();
+    }
+    function isEffort(step) { return step.type === 'run' || step.type === 'pace' || step.type === 'fast'; }
+    function lastEffortIndex() {
+      for (let i = timer.steps.length - 1; i >= 0; i--) if (isEffort(timer.steps[i])) return i;
+      return -1;
+    }
+    // Parte del entrenamiento ya hecha, de 0 a 1
+    function timerProgress() {
+      const total = timer.steps.reduce((a, x) => a + x.duration, 0);
+      return total ? 1 - getTotalRemainingSeconds() / total : 0;
     }
 
     function flashTimerCard() {
@@ -3539,6 +3708,33 @@
       return Boolean(race && race.result);
     }
 
+    const REASONS = [
+      ['enfermedad', '🤒', 'Enfermedad'], ['molestias', '🩹', 'Molestias'], ['cansancio', '😴', 'Cansancio'],
+      ['trabajo', '💼', 'Trabajo'], ['familia', '👪', 'Familia'], ['viaje', '✈️', 'Viaje'],
+      ['tiempo', '🌧️', 'Mal tiempo'], ['otro', '📝', 'Otro']
+    ];
+    function reasonInfo(key) {
+      const r = REASONS.find((x) => x[0] === key) || REASONS[REASONS.length - 1];
+      return { key: r[0], icon: r[1], text: r[2] };
+    }
+    // { 'AAAA-MM-DD': { r: motivo, n: nota } }: va por fecha, así no se mueve si se desplaza el plan
+    function cleanOff(obj) {
+      const out = {};
+      if (!obj || typeof obj !== 'object') return out;
+      Object.keys(obj).forEach((k) => {
+        const v = obj[k];
+        if (parseISODate(k) && v) out[k] = { r: String(v.r || 'otro'), n: String(v.n || '').slice(0, 300) };
+      });
+      return out;
+    }
+    function saveOff() { lsSet(OFF_KEY, JSON.stringify(state.off)); }
+    function offOnDate(d) { return state.off[toISO(d)] || null; }
+    // Solo cuenta como día sin entrenar si no se hizo la sesión ni había carrera
+    function offForDay(day) {
+      if (state.completed[day.id] || raceForDay(day)) return null;
+      return offOnDate(dayDate(day.weekNum, day.dayIndex));
+    }
+
     function findSessionById(sessionId) {
       for (const w of PLAN_WEEKS) for (const d of w.days) if (d.id === sessionId) return { week: w, day: d };
       return null;
@@ -3546,7 +3742,7 @@
 
     function getHeroSession() {
       const off = todayOffset();
-      const ACTIONABLE = ACTIONABLE_ALL.filter((it) => !raceForDay(it.day));
+      const ACTIONABLE = ACTIONABLE_ALL.filter((it) => !raceForDay(it.day) && !offForDay(it.day));
       if (off < 0) return { item: ACTIONABLE.find((it) => !isDone(it)) || ACTIONABLE[0], mode: 'prestart' };
       const todayItem = ACTIONABLE.find((it) => dayOffset(it.day) === off);
       if (todayItem && !isDone(todayItem)) return { item: todayItem, mode: 'today' };
@@ -3573,9 +3769,11 @@
 
     function renderDashboard() {
       const doneEntries = Object.entries(state.completed);
-      const completedCount = doneEntries.length;
-      const totalKm = doneEntries.reduce((acc, [, val]) => acc + (parseFloat(val.km) || 0), 0) + racesKmBetween(null, null);
-      const pct = ACTIONABLE.length ? Math.round((completedCount / ACTIONABLE.length) * 100) : 0;
+      const archived = archivedRecords();
+      const completedCount = doneEntries.length + archived.length;
+      const totalKm = doneEntries.reduce((acc, [, val]) => acc + (parseFloat(val.km) || 0), 0) + racesKmBetween(null, null)
+        + archived.reduce((a, x) => a + (parseFloat(x.rec.km) || 0), 0);
+      const pct = ACTIONABLE.length ? Math.round((doneEntries.length / ACTIONABLE.length) * 100) : 0;
 
       document.getElementById('stat-sessions').textContent = completedCount;
       document.getElementById('stat-km').textContent = `${totalKm.toFixed(1)} km`;
@@ -3595,7 +3793,9 @@
         pending: `Sesión pendiente · ${fmtShort(date)}`,
         finished: '¡Plan completado!'
       };
-      document.getElementById('hero-kicker').textContent = kickers[mode];
+      const todayOff = offOnDate(todayMidnight());
+      document.getElementById('hero-kicker').textContent = todayOff && mode === 'today-rest'
+        ? `Hoy no entrenas (${reasonInfo(todayOff.r).text.toLowerCase()}) · Próxima: ${fmtShort(date)}` : kickers[mode];
       document.getElementById('hero-week-badge').textContent = `Semana ${item.week.weekNum} · ${weekMonthLabel(item.week.weekNum)}`;
       document.getElementById('hero-next-title').textContent = `${item.day.dayName} · ${item.day.title}`;
       document.getElementById('hero-next-desc').textContent = item.day.desc;
@@ -3614,7 +3814,7 @@
 
       // Sesiones pasadas sin marcar
       const off = todayOffset();
-      const missed = ACTIONABLE.filter((it) => dayOffset(it.day) < off && !isDone(it) && !raceForDay(it.day));
+      const missed = ACTIONABLE.filter((it) => dayOffset(it.day) < off && !isDone(it) && !raceForDay(it.day) && !offForDay(it.day));
       const missedBtn = document.getElementById('hero-missed');
       if (missed.length > 0 && mode !== 'finished') {
         missedBtn.classList.remove('hidden');
@@ -3652,6 +3852,7 @@
 
       renderBackupNudge();
       renderRaceBanner();
+      renderReturnAdvice();
     }
 
     function renderBackupNudge() {
@@ -3716,12 +3917,13 @@
         const date = dayDate(week.weekNum, day.dayIndex);
         const isToday = dayOffset(day) === off;
         const isPast = dayOffset(day) < off;
+        const dayOff = offForDay(day);
 
         const card = document.createElement('div');
         card.className = `rounded-3xl p-4 border transition-all ${
           done ? 'bg-emerald-50/70 dark:bg-emerald-950/25 border-emerald-300/80 dark:border-emerald-800/70'
             : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 shadow-sm'
-        } ${isToday ? 'ring-2 ring-indigo-500' : ''} ${dayRace && !done && day.type !== 'rest' ? 'opacity-60' : ''}`;
+        } ${isToday ? 'ring-2 ring-indigo-500' : ''} ${(dayRace || dayOff) && !done && day.type !== 'rest' ? 'opacity-60' : ''}`;
 
         const feelingText = record && record.feeling
           ? (record.feeling === 'genial' ? '😄 Genial' : record.feeling === 'duro' ? '🥵 Duro' : '🙂 Bien') : '';
@@ -3729,12 +3931,15 @@
           ? `<div class="mt-2 pt-2 border-t border-emerald-200/70 dark:border-emerald-800/50 flex flex-wrap items-center gap-2 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
                <span>✓ Completada</span>
                ${record.km > 0 ? `<span>· ${record.km} km</span>` : ''}
+               ${recordExtras(record)}
                ${feelingText ? `<span>· ${feelingText}</span>` : ''}
                ${record.notes ? `<span class="w-full text-slate-600 dark:text-slate-300 font-normal">“${escapeHtml(record.notes)}”</span>` : ''}
              </div>`
           : dayRace && day.type !== 'rest'
             ? `<p class="mt-2 text-[11px] font-semibold text-amber-700 dark:text-amber-300">🏁 Sustituida por la carrera${dayRace.result ? ' ✓' : ''}. Si quieres, puedes hacerla igualmente.</p>`
-            : (isPast && day.type !== 'rest' ? '<p class="mt-2 text-[11px] font-semibold text-amber-600 dark:text-amber-400">Sin marcar</p>' : '');
+            : dayOff
+              ? `<p class="mt-2 text-[11px] font-semibold text-slate-600 dark:text-slate-300">${reasonInfo(dayOff.r).icon} Sin entrenar: ${reasonInfo(dayOff.r).text.toLowerCase()}${dayOff.n ? ` · “${escapeHtml(dayOff.n)}”` : ''}</p>`
+              : (isPast && day.type !== 'rest' ? '<p class="mt-2 text-[11px] font-semibold text-amber-600 dark:text-amber-400">Sin marcar</p>' : '');
 
         const actionsHtml = day.type === 'rest' ? '' : `
           <div class="flex items-center gap-2 mt-3">
@@ -3742,7 +3947,7 @@
               ? `<button data-action="timer" type="button" class="flex-1 py-2.5 px-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs active:scale-95 transition-all">⏱️ Cargar reloj</button>`
               : `<button data-action="strength" type="button" class="flex-1 py-2.5 px-3 rounded-2xl bg-orange-50 dark:bg-orange-950/50 text-orange-700 dark:text-orange-300 font-bold text-xs active:scale-95 transition-all">💪 Ver ejercicios</button>`}
             <button data-action="log" type="button" class="flex-1 py-2.5 px-3 rounded-2xl ${done ? 'bg-emerald-600' : 'bg-indigo-600'} text-white font-extrabold text-xs active:scale-95 transition-all">
-              ${done ? 'Editar registro' : '✓ Marcar hecha'}
+              ${done ? 'Editar registro' : dayOff ? 'Cambiar' : isPast || isToday ? '✓ Registrar' : '✓ Marcar hecha'}
             </button>
           </div>`;
 
@@ -4015,7 +4220,15 @@
           triggerVibration([400]);
         }
       }
-      say(`${isLast && step.type !== 'cool' ? 'Último bloque. ' : ''}${step.say || step.label}`, manual ? 0 : 450);
+      const lastEffort = lastEffortIndex();
+      let extra = '';
+      if (!manual) {
+        if (timer.stepIndex === lastEffort && lastEffort > 1) extra = cheer('lastBlock');
+        else if (timer.stepIndex === lastEffort + 1 && !isEffort(step)) extra = cheer('relief');
+      }
+      const intro = isLast && step.type !== 'cool' ? 'Último bloque. ' : '';
+      // El elogio va antes de la instrucción; el ánimo del último trote, después
+      say(timer.stepIndex === lastEffort + 1 && extra ? `${extra.trim()} ${step.say || step.label}` : `${intro}${step.say || step.label}${extra}`, manual ? 0 : 450);
     }
 
     function startTimer() {
@@ -4032,6 +4245,7 @@
       timer.endTimestamp = Date.now() + timer.remaining * 1000;
       timer.lastCountdownSec = null;
       timer.lastMinuteSpoken = Math.ceil(timer.remaining / 60);
+      timer.pushedStep = null;
       requestWakeLock();
       playBeep(700, 0.12, 1);
       triggerVibration([90]);
@@ -4067,7 +4281,7 @@
       flashTimerCard();
       playBeep(920, 0.2, 3, 0.1);
       triggerVibration([200, 100, 200, 100, 500]);
-      say('¡Entrenamiento completado! Buen trabajo. Acuérdate de registrarlo.', 500);
+      say(`${cheer('end').trim() || '¡Entrenamiento completado!'} Acuérdate de registrarlo.`, 500);
       lsDel(TIMER_KEY);
       renderTimerUI();
       showToast('🎉 ¡Entrenamiento completado!');
@@ -4114,15 +4328,24 @@
           playBeep(440, 0.08, 1);
           triggerVibration([60]);
         }
+        // Empujón a falta de 20 segundos en el último tramo corriendo
+        if (ceilSec === 20 && timer.pushedStep !== timer.stepIndex && current.duration >= 120 && timer.stepIndex === lastEffortIndex()) {
+          timer.pushedStep = timer.stepIndex;
+          say(cheer('push').trim());
+        }
         // Avisos de tiempo restante en bloques largos
         const minsLeft = Math.ceil(timer.remaining / 60);
         if (minsLeft !== timer.lastMinuteSpoken) {
           timer.lastMinuteSpoken = minsLeft;
           const passed = current.duration - timer.remaining;
           if (minsLeft % 5 === 0 && minsLeft > 0 && current.duration >= 480 && passed > 90) {
-            say(`Quedan ${minsLeft} minutos de este bloque.`);
+            say(`Quedan ${minsLeft} minutos de este bloque.${isEffort(current) ? cheer(timerProgress() > 0.6 ? 'late' : 'mid') : ''}`);
           } else if (minsLeft === 1 && current.duration >= 240) {
-            say('Queda un minuto.');
+            say(`Queda un minuto.${isEffort(current) ? cheer(timerProgress() > 0.6 ? 'late' : 'mid') : ''}`);
+          } else if (minsLeft === 1 && current.duration >= 120 && isEffort(current) && timerProgress() > 0.35) {
+            // Bloques cortos: solo desde la mitad del entrenamiento, para no cansar
+            const phrase = cheer(timerProgress() > 0.6 ? 'late' : 'mid');
+            if (phrase) say(`Un minuto.${phrase}`);
           }
         }
       }
@@ -4173,6 +4396,9 @@
       btnVibe.textContent = supportsVibration ? (prefs.vibe ? '📳 Vibrar' : '📳 Off') : '📳 N/D';
       btnVoice.className = prefs.voice && supportsSpeech ? onClass : offClass;
       btnVoice.textContent = supportsSpeech ? (prefs.voice ? '🗣️ Voz' : '🗣️ Off') : '🗣️ N/D';
+      const btnCheer = document.getElementById('toggle-cheer-btn');
+      btnCheer.className = `col-span-2 ${prefs.cheer && prefs.voice && supportsSpeech ? onClass : offClass}`;
+      btnCheer.textContent = prefs.cheer ? '📣 Mensajes de ánimo' : '📣 Sin ánimos';
       btnWake.className = prefs.wake ? onClass : offClass;
       btnWake.textContent = prefs.wake ? '💡 Activa' : '💡 Normal';
       document.getElementById('vibe-unsupported-msg').classList.toggle('hidden', supportsVibration);
@@ -4247,12 +4473,12 @@
     function completeThisWeekStrength() {
       const cw = currentWeekNum();
       const week = PLAN_WEEKS[cw - 1];
-      let target = week.days.find((d) => d.type === 'strength' && !state.completed[d.id]);
+      let target = week.days.find((d) => d.type === 'strength' && !state.completed[d.id] && !offForDay(d));
       let targetWeek = week;
       if (!target) {
         // Si esta semana ya está, busca la última pendiente de semanas anteriores
         for (let w = cw - 1; w >= 1 && !target; w--) {
-          const found = PLAN_WEEKS[w - 1].days.find((d) => d.type === 'strength' && !state.completed[d.id]);
+          const found = PLAN_WEEKS[w - 1].days.find((d) => d.type === 'strength' && !state.completed[d.id] && !offForDay(d));
           if (found) { target = found; targetWeek = PLAN_WEEKS[w - 1]; }
         }
       }
@@ -4349,20 +4575,63 @@
       document.getElementById('modal-session-title').textContent = day.title;
       document.getElementById('modal-session-desc').textContent = day.desc;
 
-      const kmWrap = document.getElementById('modal-km-wrapper');
-      const kmInput = document.getElementById('modal-km-input');
-      if (day.type === 'run') {
-        kmWrap.classList.remove('hidden');
-        kmInput.value = existing ? existing.km : day.estKm;
-      } else {
-        kmWrap.classList.add('hidden');
-        kmInput.value = 0;
-      }
-      document.getElementById('modal-notes-input').value = existing ? existing.notes || '' : '';
-      document.getElementById('modal-uncomplete-btn').classList.toggle('hidden', !existing);
-      document.getElementById('modal-timer-btn').classList.toggle('hidden', day.type !== 'run');
+      const val = (id, v) => { document.getElementById(id).value = v; };
+      val('modal-km-input', day.type === 'run' ? (existing ? existing.km : day.estKm) : 0);
+      val('modal-time-input', existing && existing.sec ? formatSplitHMS(existing.sec) : '');
+      val('modal-hr-input', existing && existing.hr ? existing.hr : '');
+      val('modal-hrmax-input', existing && existing.hrMax ? existing.hrMax : '');
+      document.getElementById('modal-time-input').placeholder = day.timerSteps
+        ? `Ej: ${formatSplitHMS(day.timerSteps.reduce((a, x) => a + x.duration, 0))}` : '';
+      const offRec = existing ? null : offForDay(day);
+      state.modalGpx = existing && existing.gpx ? existing.gpx : null;
+      state.modalSkip = Boolean(offRec);
+      state.modalReason = offRec ? offRec.r : null;
+      val('modal-notes-input', existing ? existing.notes || '' : offRec ? offRec.n : '');
+      updateLogModalMode();
       updateFeelingButtonsUI();
       showModal('log-modal');
+    }
+
+    function reasonButtons(containerId, selected, onPick) {
+      const box = document.getElementById(containerId);
+      box.innerHTML = '';
+      REASONS.forEach(([key, icon, text]) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `py-2 px-0.5 rounded-xl border text-[10px] font-bold leading-tight active:scale-95 transition-all ${key === selected
+          ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300'
+          : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}`;
+        b.innerHTML = `<span class="block text-lg leading-none mb-1">${icon}</span>${text}`;
+        b.addEventListener('click', () => onPick(key));
+        box.appendChild(b);
+      });
+    }
+
+    function updateLogModalMode() {
+      const found = findSessionById(state.modalSessionId);
+      if (!found) return;
+      const isRun = found.day.type === 'run';
+      const skip = state.modalSkip;
+      const toggle = (id, hide) => document.getElementById(id).classList.toggle('hidden', hide);
+      const base = 'py-2.5 rounded-2xl border text-xs active:scale-95 transition-all ';
+      const on = base + 'border-indigo-600 bg-indigo-600 text-white font-extrabold';
+      const offc = base + 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold';
+      const a = document.getElementById('modal-mode-done');
+      const b = document.getElementById('modal-mode-skip');
+      a.className = skip ? offc : on; a.textContent = '✓ La he hecho';
+      b.className = skip ? on : offc; b.textContent = '✕ No la hago';
+      toggle('modal-skip-box', !skip);
+      toggle('modal-gpx-wrapper', skip || !isRun);
+      toggle('modal-km-wrapper', skip || !isRun);
+      toggle('modal-feeling-wrapper', skip);
+      toggle('modal-timer-btn', skip || !isRun);
+      const hasRecord = Boolean(state.completed[state.modalSessionId]) || Boolean(offForDay(found.day));
+      toggle('modal-uncomplete-btn', !hasRecord);
+      document.getElementById('modal-save-btn').textContent = skip ? 'Guardar motivo' : 'Guardar sesión';
+      reasonButtons('modal-reasons', state.modalReason, (k) => { state.modalReason = k; updateLogModalMode(); });
+      const info = document.getElementById('modal-gpx-info');
+      info.classList.toggle('hidden', !state.modalGpx);
+      if (state.modalGpx) info.innerHTML = gpxSummaryHtml(state.modalGpx);
     }
 
     function closeLogModal() { hideModal('log-modal'); state.modalSessionId = null; }
@@ -4386,6 +4655,10 @@
     function renderRaceInfo() {
       document.getElementById('race-date-info').textContent =
         `Semana 1: ${fmtLong(startDate)}. Media maratón (semana 52): ${fmtLong(raceDate())}.`;
+      const undo = document.getElementById('undo-shift-btn');
+      const last = shifts[shifts.length - 1];
+      undo.classList.toggle('hidden', !last);
+      if (last) undo.textContent = `Deshacer el último cambio (${last.weeks} ${last.weeks === 1 ? 'semana añadida' : 'semanas añadidas'})`;
     }
 
     // ==================== COPIA DE SEGURIDAD ====================
@@ -4393,11 +4666,13 @@
     function exportProgress() {
       const payload = {
         app: 'rumbo21k',
-        version: 5,
+        version: 6,
         exportedAt: new Date().toISOString(),
         startDate: toISO(startDate),
         completed: state.completed,
-        races: state.races
+        races: state.races,
+        off: state.off,
+        shifts
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -4431,6 +4706,8 @@
         state.completed = cleaned;
         saveCompleted();
         if (importedRaces) { state.races = importedRaces; saveRaces(); }
+        state.off = cleanOff(data.off); saveOff();
+        shifts = cleanShifts(data.shifts); saveShifts();
         if (data.startDate && parseISODate(data.startDate)) {
           startDate = mondayOf(parseISODate(data.startDate));
           lsSet(START_KEY, toISO(startDate));
@@ -4442,6 +4719,406 @@
         showToast(`Copia importada: ${validIds.length} sesiones${racesText}`);
       };
       reader.readAsText(file);
+    }
+
+    // ==================== DÍAS BLOQUEADOS Y VUELTA AL PLAN ====================
+
+    function openOffModal(iso) {
+      const day = iso || toISO(todayMidnight());
+      const rec = state.off[day];
+      let from = day;
+      let to = day;
+      if (rec) { // ampliar al tramo seguido con el mismo motivo
+        const same = (d) => { const o = state.off[toISO(d)]; return o && o.r === rec.r; };
+        let a = parseISODate(day);
+        let b = a;
+        while (same(addDays(a, -1))) a = addDays(a, -1);
+        while (same(addDays(b, 1))) b = addDays(b, 1);
+        from = toISO(a); to = toISO(b);
+        state.offReason = rec.r;
+      }
+      document.getElementById('off-from').value = from;
+      document.getElementById('off-to').value = to;
+      document.getElementById('off-note').value = rec ? rec.n : '';
+      updateOffModal();
+      showModal('off-modal');
+    }
+
+    function offRange() {
+      const a = parseISODate(document.getElementById('off-from').value);
+      const b = parseISODate(document.getElementById('off-to').value);
+      if (!a || !b || b < a || daysBetween(a, b) > 120) return null;
+      const list = [];
+      for (let d = a; d <= b; d = addDays(d, 1)) list.push(d);
+      return list;
+    }
+
+    function updateOffModal() {
+      reasonButtons('off-reasons', state.offReason, (k) => { state.offReason = k; updateOffModal(); });
+      const days = offRange();
+      const el = document.getElementById('off-summary');
+      document.getElementById('off-clear-btn').classList.toggle('hidden', !days || !days.some((d) => state.off[toISO(d)]));
+      if (!days) { el.textContent = 'Revisa las fechas: el final no puede ser anterior al inicio (máximo 120 días).'; return; }
+      let runs = 0; let strength = 0; let done = 0;
+      days.forEach((d) => {
+        const f = planDayForDate(d);
+        if (!f || f.day.type === 'rest') return;
+        if (state.completed[f.day.id]) done += 1; else if (f.day.type === 'run') runs += 1; else strength += 1;
+      });
+      el.textContent = `${days.length} ${days.length === 1 ? 'día' : 'días'}: afecta a ${runs} de carrera y ${strength} de fuerza.`
+        + (done ? ` Las ${done} ya hechas no se tocan.` : '') + ' Al volver te propondré cómo retomar el plan.';
+    }
+
+    // Tramo sin entrenar hasta hoy: { days, runs, firstWeek, reason, key } o null
+    function currentGap() {
+      const off = todayOffset();
+      if (off < 0 || offOnDate(todayMidnight())) return null;
+      const past = ACTIONABLE.filter((it) => dayOffset(it.day) < off);
+      if (ACTIONABLE.some((it) => dayOffset(it.day) === off && isDone(it))) return null;
+      const lost = [];
+      for (let i = past.length - 1; i >= 0 && !isDone(past[i]); i--) lost.unshift(past[i]);
+      const excused = lost.filter((it) => offForDay(it.day));
+      if (!excused.length) return null;
+      const runs = lost.filter((it) => it.day.type === 'run').length;
+      const before = past[past.length - lost.length - 1];
+      let lastDone = before ? dayOffset(before.day) : -1;
+      archivedRecords().forEach((x) => { lastDone = Math.max(lastDone, daysBetween(startDate, parseISODate(x.date))); });
+      const reasons = {};
+      excused.forEach((it) => { const r = offForDay(it.day).r; reasons[r] = (reasons[r] || 0) + 1; });
+      const first = dayDate(lost[0].week.weekNum, lost[0].day.dayIndex);
+      return {
+        days: off - lastDone - 1, runs, firstWeek: lost[0].week.weekNum,
+        reason: Object.keys(reasons).sort((a, b) => reasons[b] - reasons[a])[0], key: toISO(first)
+      };
+    }
+
+    // Semana en que se retoma: esta si aún quedan dos carreras (hasta el jueves); si no, la que viene
+    function resumeMonday() {
+      const t = todayMidnight();
+      return weekdayIndex(t) <= 3 ? mondayOf(t) : addDays(mondayOf(t), 7);
+    }
+
+    function resumeAtWeek(weekNum, reason) {
+      const weeks = Math.round(daysBetween(dayDate(weekNum, 0), resumeMonday()) / 7);
+      if (weeks < 1) return false;
+      const archived = {};
+      Object.keys(state.completed).forEach((id) => {
+        const f = findSessionById(id);
+        if (!f || f.week.weekNum < weekNum) return;
+        archived[id] = { date: toISO(dayDate(f.week.weekNum, f.day.dayIndex)), rec: state.completed[id] };
+      });
+      Object.keys(archived).forEach((id) => { delete state.completed[id]; });
+      shifts.push({ week: weekNum, weeks, archived });
+      // Los días de esta semana anteriores a la vuelta forman parte del parón
+      for (let d = resumeMonday(); d < todayMidnight(); d = addDays(d, 1)) {
+        if (!state.off[toISO(d)]) state.off[toISO(d)] = { r: reason || 'otro', n: '' };
+      }
+      saveOff();
+      saveCompleted();
+      saveShifts();
+      return true;
+    }
+
+    function refreshAfterShift() {
+      state.selectedWeek = currentWeekNum();
+      rebuildDateDependentUI();
+      if (!timer.running) {
+        const { item } = getHeroSession();
+        const next = item.day.type === 'run' ? item : ACTIONABLE.find((it) => it.day.type === 'run' && dayOffset(it.day) >= dayOffset(item.day) && !isDone(it));
+        if (next) loadSessionIntoTimer(next.week, next.day);
+      }
+      renderAll();
+    }
+
+    function undoLastShift() {
+      const last = shifts[shifts.length - 1];
+      if (!last) return;
+      if (!window.confirm('¿Deshacer el último cambio del plan? Las fechas volverán a como estaban. Las sesiones hechas se conservan.')) return;
+      shifts.pop();
+      Object.keys(last.archived).forEach((id) => { if (!state.completed[id]) state.completed[id] = last.archived[id].rec; });
+      saveCompleted();
+      saveShifts();
+      refreshAfterShift();
+      showToast('Cambio deshecho');
+    }
+
+    function renderReturnAdvice() {
+      const box = document.getElementById('return-advice');
+      const gap = currentGap();
+      const show = gap && gap.days >= 5 && gap.runs >= 2 && lsGet(ADVICE_KEY) !== gap.key;
+      box.classList.toggle('hidden', !show);
+      if (!show) return;
+      const back = gap.days >= 28 ? 2 : gap.days >= 14 ? 1 : 0;
+      const target = Math.max(1, gap.firstWeek - back);
+      const care = gap.reason === 'enfermedad' ? ' Si has tenido fiebre, espera a llevar un par de días sin ella y empieza muy suave.'
+        : gap.reason === 'molestias' ? ' Si al trotar aún te molesta, para y que lo vea un fisio o un médico.' : '';
+      document.getElementById('return-title').textContent = `👋 Vuelves tras ${gap.days} días sin entrenar`;
+      document.getElementById('return-text').textContent = (gap.days < 14
+        ? 'En una o dos semanas se pierde poca forma, pero conviene no saltarse la progresión.'
+        : 'Tras un parón así, lo prudente es retroceder un poco: el fondo vuelve antes que la resistencia de tendones y huesos.') + care;
+      const monday = resumeMonday();
+      const options = document.getElementById('return-options');
+      options.innerHTML = '';
+      const add = (title, sub, main, fn) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `w-full text-left rounded-2xl px-3.5 py-2.5 active:scale-[0.98] transition-all ${main ? 'bg-emerald-700 text-white' : 'bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800'}`;
+        b.innerHTML = `<span class="block text-xs font-extrabold">${title}</span><span class="block text-[11px] mt-0.5 ${main ? 'text-emerald-50' : 'text-slate-500 dark:text-slate-400'}">${sub}</span>`;
+        b.addEventListener('click', fn);
+        options.appendChild(b);
+      };
+      const weeksMoved = Math.round(daysBetween(dayDate(target, 0), monday) / 7);
+      if (weeksMoved >= 1) {
+        const newRace = addDays(raceDate(), weeksMoved * 7);
+        add(`${back ? 'Retroceder a' : 'Repetir'} la semana ${target} (recomendado)`,
+          `${monday <= todayMidnight() ? 'Empiezas esta misma semana' : `Empiezas el ${fmtShort(monday)}`}. La media pasa al ${fmtShort(newRace)} de ${newRace.getFullYear()}.`, true, () => {
+            if (resumeAtWeek(target, gap.reason)) { refreshAfterShift(); showToast(`Plan ajustado: vuelves a la semana ${target}`); }
+          });
+      }
+      add('Seguir donde toca', `Sin mover fechas: la media sigue el ${fmtShort(raceDate())} de ${raceDate().getFullYear()}.`, weeksMoved < 1, () => {
+        lsSet(ADVICE_KEY, gap.key);
+        renderReturnAdvice();
+        showToast('Seguimos con las fechas de siempre. Ve con calma estos días.');
+      });
+    }
+
+    // ==================== GPX DE LA PULSERA ====================
+
+    function parseGpx(text) {
+      const xml = new DOMParser().parseFromString(text, 'application/xml');
+      if (xml.getElementsByTagName('parsererror').length) return null;
+      const all = (name, root) => Array.from((root || xml).getElementsByTagNameNS('*', name));
+      const firstText = (name, root) => { const e = all(name, root)[0]; return e ? e.textContent.trim() : ''; };
+      // Mi Fitness escribe la hora local pero la etiqueta como UTC ("Z")
+      const localClock = /mi fitness/i.test(firstText('desc'));
+      const pts = [];
+      all('trkpt').forEach((p) => {
+        const raw = firstText('time', p);
+        const t = Date.parse(localClock ? raw.replace(/(Z|[+-]\d\d:?\d\d)$/, '') : raw);
+        const lat = parseFloat(p.getAttribute('lat'));
+        const lon = parseFloat(p.getAttribute('lon'));
+        const hr = parseInt(firstText('hr', p), 10);
+        if (Number.isFinite(t) && Number.isFinite(lat) && Number.isFinite(lon)) pts.push({ t, lat, lon, hr: hr > 30 ? hr : null });
+      });
+      pts.sort((a, b) => a.t - b.t);
+      if (pts.length < 20) return null;
+      const rad = Math.PI / 180;
+      const time = [0];
+      const dist = [0];
+      for (let i = 1; i < pts.length; i++) {
+        const a = pts[i - 1];
+        const b = pts[i];
+        const x = (b.lon - a.lon) * rad * Math.cos(((a.lat + b.lat) / 2) * rad);
+        const y = (b.lat - a.lat) * rad;
+        time.push((b.t - pts[0].t) / 1000);
+        dist.push(dist[i - 1] + 6371000 * Math.hypot(x, y));
+      }
+      const raw = dist[dist.length - 1];
+      const official = parseFloat(firstText('totalDistance'));
+      const total = official > 0 && Math.abs(official - raw) < raw * 0.25 ? official : raw;
+      if (!(raw > 50)) return null;
+      const k = total / raw;
+      const hrs = pts.map((p) => p.hr).filter(Boolean);
+      return {
+        start: new Date(pts[0].t), sec: Math.round(time[time.length - 1]), km: total / 1000, pts, time, dist: dist.map((d) => d * k),
+        hr: hrs.length ? Math.round(hrs.reduce((a, b) => a + b, 0) / hrs.length) : null, hrMax: hrs.length ? Math.max(...hrs) : null
+      };
+    }
+
+    function distAt(trk, t) {
+      if (t <= 0) return 0;
+      const n = trk.time.length;
+      if (t >= trk.time[n - 1]) return trk.dist[n - 1];
+      let lo = 0; let hi = n - 1;
+      while (hi - lo > 1) { const m = (lo + hi) >> 1; if (trk.time[m] <= t) lo = m; else hi = m; }
+      return trk.dist[lo] + (trk.dist[hi] - trk.dist[lo]) * ((t - trk.time[lo]) / (trk.time[hi] - trk.time[lo] || 1));
+    }
+
+    // Separa trote y caminata encajando el recorrido con los bloques de la sesión
+    function analyseTrack(trk, steps) {
+      const out = { km: +trk.km.toFixed(2), sec: trk.sec, start: trk.start.getTime() };
+      const planSec = steps ? steps.reduce((a, x) => a + x.duration, 0) : 0;
+      let best = null;
+      if (steps && Math.abs(trk.sec - planSec) < planSec * 0.25) {
+        for (let lag = -180; lag <= 180; lag += 3) {
+          const acc = { run: [0, 0], walk: [0, 0] };
+          let t = lag;
+          steps.forEach((st) => {
+            const a = Math.max(0, t);
+            const b = Math.min(trk.sec, t + st.duration);
+            t += st.duration;
+            if (b <= a) return;
+            const g = isEffort(st) ? acc.run : acc.walk;
+            g[0] += b - a; g[1] += distAt(trk, b) - distAt(trk, a);
+          });
+          if (!acc.run[0] || !acc.walk[0]) continue;
+          const diff = acc.run[1] / acc.run[0] - acc.walk[1] / acc.walk[0];
+          if (!best || diff > best.diff) best = { diff, lag, run: acc.run, walk: acc.walk };
+        }
+      }
+      if (best && best.diff > 0.4) {
+        out.runPace = Math.round(best.run[0] / (best.run[1] / 1000));
+        out.walkPace = Math.round(best.walk[0] / (best.walk[1] / 1000));
+        out.runKm = +(best.run[1] / 1000).toFixed(2);
+        out.fit = true;
+        out.reps = [];
+        let t = best.lag;
+        steps.forEach((st) => {
+          if (isEffort(st) && st.duration >= 45) {
+            const d = distAt(trk, t + st.duration) - distAt(trk, t);
+            if (d > 20) out.reps.push(Math.round(st.duration / (d / 1000)));
+          }
+          t += st.duration;
+        });
+        out.reps = out.reps.slice(0, 30);
+      } else {
+        // No cuadra con los bloques: se separa por velocidad (corriendo por debajo de 8:30/km)
+        const r = [0, 0]; const w = [0, 0];
+        for (let t = 0; t < trk.sec; t += 20) {
+          const b = Math.min(trk.sec, t + 20);
+          const d = distAt(trk, b) - distAt(trk, t);
+          const g = d / (b - t) > 1.96 ? r : w;
+          g[0] += b - t; g[1] += d;
+        }
+        if (r[1] > 200) { out.runPace = Math.round(r[0] / (r[1] / 1000)); out.runKm = +(r[1] / 1000).toFixed(2); }
+        if (w[1] > 200) out.walkPace = Math.round(w[0] / (w[1] / 1000));
+      }
+      // Dibujo reducido del recorrido (sin coordenadas reales): se guarda en 0-100
+      const lats = trk.pts.map((p) => p.lat);
+      const cos = Math.cos((lats[0] * Math.PI) / 180);
+      const xs = trk.pts.map((p) => p.lon * cos);
+      const minX = Math.min(...xs); const maxX = Math.max(...xs); const minY = Math.min(...lats); const maxY = Math.max(...lats);
+      const size = Math.max(maxX - minX, maxY - minY) || 1;
+      const every = Math.max(1, Math.floor(trk.pts.length / 90));
+      const line = [];
+      for (let i = 0; i < trk.pts.length; i += every) {
+        line.push(`${Math.round(((xs[i] - minX) / size) * 100)},${Math.round(((maxY - lats[i]) / size) * 100)}`);
+      }
+      out.line = line.join(' ');
+      return out;
+    }
+
+    const paceTxt = (n) => (n > 0 ? `${formatPace(Number(n))}/km` : '—');
+
+    function gpxSummaryHtml(g) {
+      const line = String(g.line || '').replace(/[^\d, ]/g, '');
+      const cellCls = 'text-[11px] font-semibold text-slate-600 dark:text-slate-300';
+      const reps = Array.isArray(g.reps) && g.reps.length > 1
+        ? `<p class="${cellCls} mt-2">Cada trote: ${g.reps.map((r) => formatPace(Number(r))).join(' · ')}</p>` : '';
+      return `<div class="flex items-center gap-3">
+          <svg viewBox="-5 -5 110 110" class="w-16 h-16 shrink-0" role="img" aria-label="Forma del recorrido"><polyline points="${line}" fill="none" class="stroke-emerald-600 dark:stroke-emerald-400" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" /></svg>
+          <div class="space-y-0.5 min-w-0">
+            <p class="text-sm font-black">🏃 Trote ${paceTxt(g.runPace)}</p>
+            <p class="${cellCls}">🚶 Caminando ${paceTxt(g.walkPace)}</p>
+            <p class="${cellCls}">${g.runKm > 0 ? `${String(Number(g.runKm)).replace('.', ',')} km corriendo` : ''}${g.fit ? ' · encaja con los bloques' : ' · separado por velocidad'}</p>
+          </div>
+        </div>${reps}`;
+    }
+
+    function recordExtras(r) {
+      const parts = [];
+      if (r.sec > 0) parts.push(`· ${formatSplitHMS(Number(r.sec))}`);
+      if (r.gpx && r.gpx.runPace > 0) parts.push(`· trote ${paceTxt(r.gpx.runPace)}`);
+      else if (r.sec > 0 && r.km > 0) parts.push(`· media ${paceTxt(r.sec / r.km)}`);
+      if (r.hr > 0) parts.push(`· ❤️ ${Number(r.hr)}`);
+      return parts.map((p) => `<span>${p}</span>`).join('');
+    }
+
+    // Sesión de carrera a la que corresponde un recorrido: la de su fecha o la más cercana sin hacer (±2 días)
+    function sessionForTrack(trk) {
+      const d = new Date(trk.start.getFullYear(), trk.start.getMonth(), trk.start.getDate());
+      const exact = planDayForDate(d);
+      if (exact && exact.day.type === 'run') return { found: exact, exact: true };
+      for (const delta of [-1, 1, -2, 2]) {
+        const f = planDayForDate(addDays(d, delta));
+        if (f && f.day.type === 'run' && !state.completed[f.day.id] && addDays(d, delta) <= todayMidnight()) return { found: f, exact: false };
+      }
+      return null;
+    }
+
+    function fillModalWithTrack(trk) {
+      const { day } = findSessionById(state.modalSessionId);
+      state.modalSkip = false;
+      state.modalGpx = analyseTrack(trk, day.timerSteps);
+      document.getElementById('modal-km-input').value = trk.km.toFixed(2);
+      document.getElementById('modal-time-input').value = formatSplitHMS(trk.sec);
+      if (trk.hr) document.getElementById('modal-hr-input').value = trk.hr;
+      if (trk.hrMax) document.getElementById('modal-hrmax-input').value = trk.hrMax;
+      updateLogModalMode();
+    }
+
+    function openTrack(trk) {
+      const race = raceOnDate(trk.start);
+      if (race) {
+        openRaceModal(race.id);
+        document.getElementById('race-result-time').value = formatSplitHMS(trk.sec);
+        updateRaceModalUI();
+        showToast('Tiempo de la pulsera puesto en la carrera. Cámbialo por el oficial si lo tienes.');
+        return;
+      }
+      const target = sessionForTrack(trk);
+      if (!target) { showToast(`No hay ninguna carrera del plan cerca del ${fmtShort(trk.start)}`); return; }
+      openLogModal(target.found.day.id);
+      fillModalWithTrack(trk);
+      showToast(target.exact ? 'Datos de la pulsera cargados. Revisa y guarda.' : `El recorrido es del ${fmtShort(trk.start)}: lo pongo en la sesión más cercana. Revisa y guarda.`);
+    }
+
+    // Varios archivos a la vez: cada uno se guarda en la sesión de su fecha
+    function importManyTracks(tracks) {
+      let ok = 0;
+      const skipped = [];
+      tracks.forEach(({ name, trk }) => {
+        const f = trk && planDayForDate(trk.start);
+        if (!f || f.day.type !== 'run' || raceOnDate(trk.start)) { skipped.push(name); return; }
+        const prev = state.completed[f.day.id];
+        const rec = Object.assign({ feeling: 'bien', notes: '', completedAt: Date.now() }, prev || {}, { km: +trk.km.toFixed(2), sec: trk.sec, gpx: analyseTrack(trk, f.day.timerSteps) });
+        // Si hay dos recorridos el mismo día, se queda el más largo
+        if (prev && prev.gpx && prev.gpx.start !== rec.gpx.start && prev.gpx.km > rec.gpx.km) return;
+        if (trk.hr) { rec.hr = trk.hr; rec.hrMax = trk.hrMax; }
+        state.completed[f.day.id] = rec;
+        ok += 1;
+      });
+      saveCompleted();
+      renderAll();
+      if (skipped.length) window.alert(`Importados ${ok} de ${tracks.length}.\n\nSin importar (no son GPX válidos o ese día no tocaba correr):\n${skipped.join('\n')}`);
+      else showToast(`✓ ${ok} recorridos importados`);
+    }
+
+    async function handleGpxFiles(files, intoModal) {
+      const list = [];
+      for (const f of Array.from(files)) {
+        let trk = null;
+        try { trk = parseGpx(await f.text()); } catch (e) { trk = null; }
+        list.push({ name: f.name, trk });
+      }
+      if (list.length > 1) { importManyTracks(list); return; }
+      if (!list.length) return;
+      const { trk } = list[0];
+      if (!trk) { showToast('Ese archivo no es un GPX válido'); return; }
+      if (!intoModal || !state.modalSessionId) { openTrack(trk); return; }
+      const { week, day } = findSessionById(state.modalSessionId);
+      const trackDay = toISO(trk.start);
+      if (trackDay !== toISO(dayDate(week.weekNum, day.dayIndex))
+        && !window.confirm(`Este recorrido es del ${fmtLong(trk.start)}, no del día de la sesión. ¿Usarlo igualmente?`)) return;
+      fillModalWithTrack(trk);
+      showToast('Datos cargados. Revisa y guarda.');
+    }
+
+    // GPX recibido desde el menú «Compartir» de Android (lo deja guardado sw.js)
+    async function receiveSharedGpx() {
+      if (!/[?&]gpx=1/.test(location.search)) return;
+      history.replaceState(null, '', location.pathname);
+      try {
+        const cache = await caches.open(SHARE_CACHE);
+        const files = [];
+        for (const req of await cache.keys()) {
+          const res = await cache.match(req);
+          files.push(new File([await res.blob()], decodeURIComponent(res.headers.get('X-Name') || 'recorrido.gpx')));
+          await cache.delete(req);
+        }
+        if (files.length) await handleGpxFiles(files, false);
+        else showToast('No ha llegado ningún archivo');
+      } catch (e) { showToast('No se ha podido leer el archivo compartido'); }
     }
 
     // ==================== CARRERAS ====================
@@ -4878,9 +5555,10 @@
     // Día del plan correspondiente a una fecha (o null si está fuera del plan)
     function planDayForDate(d) {
       const off = daysBetween(startDate, d);
-      if (off < 0 || off >= 52 * 7) return null;
-      const week = PLAN_WEEKS[Math.floor(off / 7)];
-      return { week, day: week.days[off % 7] };
+      const w = weekAtOffset(off);
+      if (!w) return null;
+      const week = PLAN_WEEKS[w - 1];
+      return { week, day: week.days[off - weekStartOffset(w)] };
     }
 
     const CAL_CELL = 'relative aspect-square rounded-xl flex flex-col items-center justify-center leading-none transition-all';
@@ -4903,6 +5581,9 @@
       let planned = 0;
       let done = 0;
       let km = 0;
+      let excused = 0;
+      const archivedByDate = {};
+      archivedRecords().forEach((x) => { archivedByDate[x.date] = x; });
       for (let dnum = 1; dnum <= daysInMonth; dnum++) {
         const date = new Date(calView.y, calView.m, dnum);
         const found = planDayForDate(date);
@@ -4923,6 +5604,16 @@
             : `${CAL_CELL} bg-amber-300 text-amber-950 shadow-sm active:scale-95`;
           icon = cellRace.result ? '🏅' : '🏁';
           cell.addEventListener('click', () => openRaceModal(cellRace.id));
+        } else if (archivedByDate[toISO(date)]) {
+          const x = archivedByDate[toISO(date)];
+          planned += 1; done += 1; km += parseFloat(x.rec.km) || 0;
+          cls = `${CAL_CELL} bg-emerald-500 text-white shadow-sm active:scale-95`;
+          icon = '✓';
+          cell.addEventListener('click', () => showToast(`${cap(fmtLong(date))}: sesión hecha${x.rec.km > 0 ? ` (${x.rec.km} km)` : ''}, de una semana que luego repetiste.`));
+        } else if (!found && offOnDate(date)) {
+          cls = `${CAL_CELL} bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-300 active:scale-95`;
+          icon = reasonInfo(offOnDate(date).r).icon;
+          cell.addEventListener('click', () => openOffModal(toISO(date)));
         } else if (!found) {
           cls = `${CAL_CELL} text-slate-300 dark:text-slate-700`;
           cell.disabled = true;
@@ -4933,6 +5624,7 @@
           const isRace = week.weekNum === 52 && day.dayIndex === 6;
           if (day.type === 'rest') {
             cls = `${CAL_CELL} bg-slate-100/70 text-slate-400 dark:bg-slate-800/40 dark:text-slate-500 active:scale-95`;
+            if (offOnDate(date)) icon = reasonInfo(offOnDate(date).r).icon;
           } else {
             planned += 1;
             if (record) {
@@ -4940,6 +5632,10 @@
               km += parseFloat(record.km) || 0;
               cls = `${CAL_CELL} bg-emerald-500 text-white shadow-sm active:scale-95`;
               icon = '✓';
+            } else if (offForDay(day)) {
+              cls = `${CAL_CELL} bg-slate-300 text-slate-700 dark:bg-slate-700 dark:text-slate-200 active:scale-95`;
+              icon = reasonInfo(offForDay(day).r).icon;
+              excused += 1;
             } else if (off < todayOff) {
               cls = `${CAL_CELL} bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 active:scale-95`;
               icon = day.type === 'run' ? '🏃' : '💪';
@@ -4953,7 +5649,9 @@
             if (isRace) icon = record ? '🏅' : '🏁';
           }
           cell.addEventListener('click', () => {
-            if (day.type === 'rest') {
+            if (day.type === 'rest' && offOnDate(date)) {
+              openOffModal(toISO(date));
+            } else if (day.type === 'rest') {
               showToast(`${cap(fmtLong(date))}: ${day.title.toLowerCase()}. ${day.desc}`);
             } else {
               openLogModal(day.id);
@@ -4968,7 +5666,7 @@
 
       const monthName = cap(MONTHS[calView.m]);
       document.getElementById('cal-month-summary').textContent = planned
-        ? `${monthName}: ${done} de ${planned} sesiones hechas · ${km.toFixed(1).replace('.', ',')} km corridos`
+        ? `${monthName}: ${done} de ${planned} sesiones hechas${excused ? ` · ${excused} sin entrenar con motivo` : ''} · ${km.toFixed(1).replace('.', ',')} km corridos`
         : `${monthName}: sin sesiones del plan.`;
       document.getElementById('evo-month-km').textContent = `${km.toFixed(1).replace('.', ',')} km`;
       document.getElementById('evo-month-km-label').textContent = `En ${MONTHS_SHORT[calView.m]}.`;
@@ -4980,7 +5678,7 @@
       const off = todayOffset();
 
       // Cumplimiento y racha (solo días ya pasados, más hoy si está hecho)
-      const relevant = ACTIONABLE.filter((it) => dayOffset(it.day) < off || (dayOffset(it.day) === off && isDone(it)));
+      const relevant = ACTIONABLE.filter((it) => (dayOffset(it.day) < off || (dayOffset(it.day) === off && isDone(it))) && !offForDay(it.day));
       const doneRelevant = relevant.filter(isDone).length;
       document.getElementById('evo-adherence').textContent = relevant.length ? `${Math.round((doneRelevant / relevant.length) * 100)}%` : '—';
       let streak = 0;
@@ -4990,12 +5688,20 @@
       document.getElementById('evo-streak').textContent = streak;
 
       // Km por semana: plan vs hecho
-      const weeks = PLAN_WEEKS.map((w) => {
-        const plannedKm = w.days.filter((d) => d.type === 'run').reduce((a, d) => a + (d.estKm || 0), 0);
-        const doneKm = w.days.reduce((a, d) => a + (state.completed[d.id] ? parseFloat(state.completed[d.id].km) || 0 : 0), 0)
-          + racesKmBetween(dayDate(w.weekNum, 0), dayDate(w.weekNum, 6));
-        return { weekNum: w.weekNum, plannedKm, doneKm };
-      });
+      const archived = archivedRecords();
+      const weeks = [];
+      const totalWeeks = Math.round(daysBetween(startDate, raceDate()) / 7);
+      for (let i = 0; i < totalWeeks; i++) {
+        const a = addDays(startDate, i * 7);
+        const b = addDays(a, 6);
+        const wn = weekAtOffset(i * 7);
+        const days = wn ? PLAN_WEEKS[wn - 1].days : [];
+        const plannedKm = days.filter((d) => d.type === 'run').reduce((acc, d) => acc + (d.estKm || 0), 0);
+        const doneKm = days.reduce((acc, d) => acc + (state.completed[d.id] ? parseFloat(state.completed[d.id].km) || 0 : 0), 0)
+          + racesKmBetween(a, b)
+          + archived.reduce((acc, x) => { const d = parseISODate(x.date); return acc + (d >= a && d <= b ? parseFloat(x.rec.km) || 0 : 0); }, 0);
+        weeks.push({ idx: i + 1, weekNum: wn, monday: a, plannedKm, doneKm });
+      }
       const maxKm = Math.max(10, ...weeks.map((w) => Math.max(w.plannedKm, w.doneKm)));
       const top = Math.ceil(maxKm / 10) * 10;
       const W = 340;
@@ -5018,19 +5724,19 @@
       let prevMonth = -1;
       weeks.forEach((w, i) => {
         const x = padL + i * step + (step - barW) / 2;
-        const isCur = w.weekNum === curWeek;
+        const isCur = w.idx === curWeek;
         svg += `<rect x="${x}" y="${y(w.plannedKm)}" width="${barW}" height="${Math.max(0, plotH + padT - y(w.plannedKm))}" rx="1" class="${isCur ? 'fill-indigo-200 dark:fill-indigo-900' : 'fill-slate-200 dark:fill-slate-700'}" />`;
         if (w.doneKm > 0) {
           svg += `<rect x="${x + barW * 0.2}" y="${y(w.doneKm)}" width="${barW * 0.6}" height="${Math.max(0, plotH + padT - y(w.doneKm))}" rx="1" class="fill-emerald-500" />`;
         }
-        const m = dayDate(w.weekNum, 3).getMonth();
+        const m = addDays(w.monday, 3).getMonth();
         if (m !== prevMonth) {
           svg += `<text x="${padL + i * step}" y="${H - 5}" font-size="8" class="fill-slate-400">${MONTHS_SHORT[m]}</text>`;
           prevMonth = m;
         }
-        svg += `<rect data-week="${w.weekNum}" x="${padL + i * step}" y="0" width="${step}" height="${H}" fill="transparent" class="cursor-pointer"><title>Sem. ${w.weekNum}: ${w.doneKm.toFixed(1)} de ${w.plannedKm.toFixed(1)} km</title></rect>`;
+        svg += `<rect data-week="${w.weekNum || ''}" x="${padL + i * step}" y="0" width="${step}" height="${H}" fill="transparent" class="cursor-pointer"><title>Semana del ${fmtShort(w.monday)}: ${w.doneKm.toFixed(1)} de ${w.plannedKm.toFixed(1)} km</title></rect>`;
       });
-      if (curWeek >= 1 && curWeek <= 52) {
+      if (curWeek >= 1 && curWeek <= weeks.length) {
         const cx = padL + (curWeek - 0.5) * step;
         svg += `<text x="${cx}" y="${padT + 6}" text-anchor="middle" font-size="7" font-weight="800" class="fill-indigo-500">hoy</text>`;
       }
@@ -5038,6 +5744,7 @@
       chart.innerHTML = svg;
       chart.querySelectorAll('rect[data-week]').forEach((r) => {
         r.addEventListener('click', () => {
+          if (!r.dataset.week) { showToast('Semana sin sesiones del plan'); return; }
           state.selectedWeek = parseInt(r.dataset.week, 10);
           renderPlanWeek();
           switchTab('plan');
@@ -5045,10 +5752,25 @@
       });
 
       const totalDone = weeks.reduce((a, w) => a + w.doneKm, 0);
-      const plannedToDate = weeks.filter((w) => w.weekNum <= curWeek).reduce((a, w) => a + w.plannedKm, 0);
+      const plannedToDate = weeks.filter((w) => w.idx <= curWeek).reduce((a, w) => a + w.plannedKm, 0);
       document.getElementById('evo-total').textContent = curWeek >= 1
         ? `Llevas ${totalDone.toFixed(1).replace('.', ',')} km de ~${plannedToDate.toFixed(0)} previstos hasta esta semana.`
         : 'El plan aún no ha empezado.';
+
+      // Días sin entrenar, por motivo
+      const offCount = {};
+      const trained = {};
+      archived.forEach((x) => { trained[x.date] = true; });
+      Object.keys(state.off).forEach((iso) => {
+        const d = parseISODate(iso);
+        const f = planDayForDate(d);
+        if (d > todayMidnight() || trained[iso] || raceOnDate(d) || (f && state.completed[f.day.id])) return;
+        offCount[state.off[iso].r] = (offCount[state.off[iso].r] || 0) + 1;
+      });
+      const offKeys = Object.keys(offCount).sort((a, b) => offCount[b] - offCount[a]);
+      document.getElementById('evo-off').textContent = offKeys.length
+        ? `Días sin poder entrenar: ${offKeys.map((k) => `${reasonInfo(k).icon} ${reasonInfo(k).text.toLowerCase()} ${offCount[k]}`).join(' · ')}`
+        : 'Ningún día marcado sin entrenar.';
 
       // Sensaciones
       const counts = { genial: 0, bien: 0, duro: 0 };
@@ -5164,6 +5886,11 @@
         else { try { window.speechSynthesis.cancel(); } catch (e) { /* ignorar */ } }
         updateTimerToggleStyles();
       });
+      document.getElementById('toggle-cheer-btn').addEventListener('click', () => {
+        prefs.cheer = !prefs.cheer; savePrefs();
+        if (prefs.cheer) say(cheer('late').trim());
+        updateTimerToggleStyles();
+      });
       document.getElementById('toggle-wakelock-btn').addEventListener('click', () => {
         prefs.wake = !prefs.wake; savePrefs();
         if (prefs.wake && timer.running) requestWakeLock();
@@ -5204,13 +5931,33 @@
       document.getElementById('log-modal').addEventListener('click', (e) => { if (e.target.id === 'log-modal') closeLogModal(); });
       document.getElementById('modal-save-btn').addEventListener('click', () => {
         if (!state.modalSessionId) return;
-        const kmVal = parseFloat(String(document.getElementById('modal-km-input').value).replace(',', '.')) || 0;
-        state.completed[state.modalSessionId] = {
-          km: kmVal,
-          feeling: state.modalFeeling,
-          notes: document.getElementById('modal-notes-input').value.trim(),
-          completedAt: Date.now()
-        };
+        const id = state.modalSessionId;
+        const sess = findSessionById(id);
+        const sessDate = dayDate(sess.week.weekNum, sess.day.dayIndex);
+        const notes = document.getElementById('modal-notes-input').value.trim();
+        if (state.modalSkip) {
+          if (!state.modalReason) { showToast('Elige un motivo'); return; }
+          if (state.completed[id] && !window.confirm('Esta sesión estaba registrada como hecha. ¿Borrar ese registro y marcarla como no hecha?')) return;
+          delete state.completed[id];
+          saveCompleted();
+          state.off[toISO(sessDate)] = { r: state.modalReason, n: notes };
+          saveOff();
+          closeLogModal();
+          renderAll();
+          showToast('Apuntado. No pasa nada: seguimos en la próxima.');
+          return;
+        }
+        const isRun = sess.day.type === 'run';
+        const kmVal = isRun ? parseFloat(String(document.getElementById('modal-km-input').value).replace(',', '.')) || 0 : 0;
+        const secVal = isRun ? parseTimeInput(document.getElementById('modal-time-input').value, kmVal) : null;
+        if (Number.isNaN(secVal)) { showToast('El tiempo no es válido. Usa minutos:segundos (35:02)'); return; }
+        const hrOf = (elId) => { const n = parseInt(document.getElementById(elId).value, 10); return isRun && n >= 40 && n <= 230 ? n : null; };
+        const rec = { km: kmVal, feeling: state.modalFeeling, notes, completedAt: Date.now() };
+        if (secVal) rec.sec = secVal;
+        if (hrOf('modal-hr-input')) rec.hr = hrOf('modal-hr-input');
+        if (hrOf('modal-hrmax-input')) rec.hrMax = hrOf('modal-hrmax-input');
+        if (isRun && state.modalGpx) rec.gpx = state.modalGpx;
+        state.completed[id] = rec;
         saveCompleted();
         playBeep(840, 0.14, 2);
         triggerVibration([120, 70, 120]);
@@ -5220,8 +5967,14 @@
       });
       document.getElementById('modal-uncomplete-btn').addEventListener('click', () => {
         if (!state.modalSessionId) return;
-        delete state.completed[state.modalSessionId];
-        saveCompleted();
+        const sess = findSessionById(state.modalSessionId);
+        if (state.completed[state.modalSessionId]) {
+          delete state.completed[state.modalSessionId];
+          saveCompleted();
+        } else {
+          delete state.off[toISO(dayDate(sess.week.weekNum, sess.day.dayIndex))];
+          saveOff();
+        }
         closeLogModal();
         renderAll();
         showToast('Sesión desmarcada');
@@ -5259,6 +6012,9 @@
       document.getElementById('confirm-ok-btn').addEventListener('click', () => {
         state.completed = {};
         saveCompleted();
+        state.off = {}; saveOff();
+        shifts = []; saveShifts();
+        rebuildDateDependentUI();
         state.strengthRounds.clear();
         updateStrengthRoundsUI();
         hideModal('confirm-modal');
@@ -5332,6 +6088,52 @@
         renderCalculatorResults();
       });
 
+      // Registro: hecha / no hecha y GPX
+      document.getElementById('modal-mode-done').addEventListener('click', () => { state.modalSkip = false; updateLogModalMode(); });
+      document.getElementById('modal-mode-skip').addEventListener('click', () => { state.modalSkip = true; updateLogModalMode(); });
+      const wireFile = (btnId, inputId, intoModal) => {
+        document.getElementById(btnId).addEventListener('click', () => document.getElementById(inputId).click());
+        document.getElementById(inputId).addEventListener('change', (e) => {
+          const files = Array.from(e.target.files || []);
+          e.target.value = '';
+          handleGpxFiles(files, intoModal);
+        });
+      };
+      wireFile('modal-gpx-btn', 'modal-gpx-file', true);
+      wireFile('import-gpx-btn', 'gpx-files', false);
+
+      // Días sin entrenar
+      document.getElementById('open-off-btn').addEventListener('click', () => openOffModal(null));
+      document.getElementById('off-close-btn').addEventListener('click', () => hideModal('off-modal'));
+      document.getElementById('off-modal').addEventListener('click', (e) => { if (e.target.id === 'off-modal') hideModal('off-modal'); });
+      document.getElementById('off-from').addEventListener('change', () => {
+        const a = document.getElementById('off-from');
+        const b = document.getElementById('off-to');
+        if (b.value < a.value) b.value = a.value;
+        updateOffModal();
+      });
+      document.getElementById('off-to').addEventListener('change', updateOffModal);
+      document.getElementById('off-save-btn').addEventListener('click', () => {
+        const days = offRange();
+        if (!days) { showToast('Revisa las fechas'); return; }
+        const note = document.getElementById('off-note').value.trim();
+        days.forEach((d) => { state.off[toISO(d)] = { r: state.offReason, n: note }; });
+        saveOff();
+        hideModal('off-modal');
+        renderAll();
+        showToast(days.length === 1 ? 'Día apuntado' : `${days.length} días apuntados`);
+      });
+      document.getElementById('off-clear-btn').addEventListener('click', () => {
+        const days = offRange();
+        if (!days) return;
+        days.forEach((d) => { delete state.off[toISO(d)]; });
+        saveOff();
+        hideModal('off-modal');
+        renderAll();
+        showToast('Días liberados: vuelven a contar en el plan');
+      });
+      document.getElementById('undo-shift-btn').addEventListener('click', undoLastShift);
+
       // Carreras
       document.getElementById('add-race-btn').addEventListener('click', () => openRaceModal(null));
       document.getElementById('race-close-btn').addEventListener('click', () => hideModal('race-modal'));
@@ -5398,6 +6200,7 @@
       updateCalculatorConfig();
       renderAll();
       switchTab(restored && timer.running ? 'reloj' : 'resumen');
+      receiveSharedGpx();
       if (restored) showToast(timer.running ? 'Entrenamiento recuperado: sigue en marcha' : 'Entrenamiento a medias recuperado');
     }
 
