@@ -1,6 +1,6 @@
 // Service worker de Rumbo 21K: guarda la app para que funcione sin conexión.
 // Al publicar una versión nueva, cambia VERSION para que el móvil la descargue.
-const VERSION = 'rumbo21k-v8.1';
+const VERSION = 'rumbo21k-v8.2';
 const FILES = [
   './',
   './index.html',
